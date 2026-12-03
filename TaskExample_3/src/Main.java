@@ -1,16 +1,27 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+import java.util.*;
+
 public class Main {
     public static void main(String[] args) {
-        String string =
+        String text = "Пример фразы, строки для подсчёта количества различных слов в строке. " +
+                "Пример использования различных слов во фразе.";
+        List<String> list = new ArrayList<>(Arrays.asList(text.split(" ")));
+        SortedSet<String> orderingWords = new TreeSet<>();
 
+        boolean b = orderingWords.addAll(list);
+        /*
+        for (String word : list) {
+            orderingWords.add(word);
 
-        System.out.printf("Hello and welcome!");
-
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
+        } */
+        System.out.println("Подсчёт количества слов "+'\n');
+        for (String elem : orderingWords) {
+            int vol = 0;
+            for (String word : list) {
+                if (elem.equals(word)) {
+                    vol++;
+                }
+            }
+            System.out.println(elem+" = "+vol);
         }
     }
 }
